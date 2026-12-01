@@ -10,8 +10,9 @@
 				{{ $attrs.label }}
 			</v-card-title>
 			<v-card-text>
+				<!-- eslint-disable-next-line vue/no-v-html -->
 				<div v-if="messageRaw" v-html="internalMessage"></div>
-				<div v v-if="!messageRaw">{{ internalMessage }}</div>
+				<div v-else>{{ internalMessage }}</div>
 			</v-card-text>
 			<v-card-actions>
 				<v-btn
@@ -38,6 +39,8 @@
 import { computed } from 'vue';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
+
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
 
 import { useBaseConfirmationDialogComponent } from '@thzero/library_client_vue3/components/baseConfirmationDialogComponent';
 import { baseConfirmationDialogProps } from '@thzero/library_client_vue3/components/baseConfirmationDialogProps';
@@ -71,7 +74,8 @@ export default {
 		} = useBaseConfirmationDialogComponent(props, context);
 
 		const internalMessage = computed(() => {
-			return props.message ? props.message : props.nonRecoverable ? LibraryClientUtility.$trans.t('questions.areYouSureNonRecoverable') : LibraryClientUtility.$trans.t('questions.areYouSure')
+			const message = props.message ? props.message : props.nonRecoverable ? LibraryClientUtility.$trans.t('questions.areYouSureNonRecoverable') : LibraryClientUtility.$trans.t('questions.areYouSure');
+			return props.messageRaw ? LibraryClientVueUtility.sanitizeHtml(message) : message;
 		});
 
 		return {

@@ -46,14 +46,14 @@
 							class="text-left"
 						>
 							<a
-								v-if="item2.url"
+								v-if="safeUrl(item2.url)"
 								class="opensource-padding"
-								:href="item2.url"
+								:href="safeUrl(item2.url)"
 							>
 								{{ item2.name }}
 							</a>
 							<span
-								v-if="!item2.url"
+								v-else
 								class="opensource-padding"
 							>
 								{{ item2.name }}
@@ -64,14 +64,14 @@
 							class="text-left"
 						>
 							<a
-								v-if="item2.licenseUrl"
+								v-if="safeUrl(item2.licenseUrl)"
 								class="opensource-padding"
-								:href="item2.licenseUrl"
+								:href="safeUrl(item2.licenseUrl)"
 							>
 								{{ item2.licenseName }}
 							</a>
 							<span
-								v-if="!item2.licenseUrl"
+								v-else
 								class="opensource-padding"
 							>
 								{{ item2.licenseName }}
@@ -110,14 +110,14 @@
 							class="text-left"
 						>
 							<a
-								v-if="item2.url"
+								v-if="safeUrl(item2.url)"
 								class="opensource-padding"
-								:href="item2.url"
+								:href="safeUrl(item2.url)"
 							>
 								{{ item2.name }}
 							</a>
 							<span
-								v-if="!item2.url"
+								v-else
 								class="opensource-padding"
 							>
 								{{ item2.name }}
@@ -128,14 +128,14 @@
 							class="text-left"
 						>
 							<a
-								v-if="item2.licenseUrl"
+								v-if="safeUrl(item2.licenseUrl)"
 								class="opensource-padding"
-								:href="item2.licenseUrl"
+								:href="safeUrl(item2.licenseUrl)"
 							>
 								{{ item2.licenseName }}
 							</a>
 							<span
-								v-if="!item2.licenseUrl"
+								v-else
 								class="opensource-padding"
 							>
 								{{ item2.licenseName }}
@@ -149,6 +149,8 @@
 </template>
 
 <script>
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
+
 import { baseOpenSourceProps } from '@thzero/library_client_vue3/components/baseOpenSourceProps';
 import { useFrameworkOpenSourceComponent } from '@thzero/library_client_vue3_vuetify3/components/frameworkOpenSource';
 
@@ -199,6 +201,7 @@ export default {
 			dependenciesServer,
 			initializeDependenciesClientBase,
 			key,
+			safeUrl: LibraryClientVueUtility.safeUrl,
 			serviceStore
 		};
 	}

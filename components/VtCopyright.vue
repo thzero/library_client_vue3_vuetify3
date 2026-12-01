@@ -5,15 +5,22 @@
 			v-if="$vuetify.display.xs"
 		>
 		<a
-			v-if="hasAuthor"
+			v-if="hasAuthor && safeUrl(authorUrl)"
 			class="ml-1"
 			target="_blank"
-			:href="authorUrl"
+			rel="noopener noreferrer"
+			:href="safeUrl(authorUrl)"
 		>{{ author }}</a>
+		<span
+			v-else-if="hasAuthor"
+			class="ml-1"
+		>{{ author }}</span>
 	</span>
 </template>
 
 <script>
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
+
 import { useBaseCopyrightComponent } from '@thzero/library_client_vue3/components/baseCopyright';
 
 export default {
@@ -60,7 +67,8 @@ export default {
 			copyright,
 			hasAuthor,
 			hasAuthorUrl,
-			hasCopyright
+			hasCopyright,
+			safeUrl: LibraryClientVueUtility.safeUrl
 		};
 	}
 };
