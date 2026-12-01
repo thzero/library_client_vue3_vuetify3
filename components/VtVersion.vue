@@ -2,7 +2,7 @@
 	<span
 		v-if="version !== null"
 	>
-		{{ $t('version.label') }} {{ $t('version.majorMinorDate', version.client) }}
+		{{ $t('version.label') }} {{ $t('version.majorMinorDate', version.client, { escapeParameter: false }) }}
 		<span
 			v-if="$vuetify.display.smAndUp && version.server"
 		>
@@ -16,7 +16,7 @@
 		<span
 			v-if="version.server"
 		>
-			{{ $t('version.majorMinorDate', version.server) }}
+			{{ $t('version.majorMinorDate', version.server, { escapeParameter: false }) }}
 		</span>
 	</span>
 </template>
