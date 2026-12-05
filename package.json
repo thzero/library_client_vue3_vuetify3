@@ -1,11 +1,11 @@
 {
   "name": "@thzero/library_client_vue3_vuetify3",
   "type": "module",
-  "version": "0.19.12",
+  "version": "0.19.13",
   "version_major": 0,
   "version_minor": 19,
-  "version_patch": 12,
-  "version_date": "12/01/2026",
+  "version_patch": 13,
+  "version_date": "12/05/2026",
   "description": "An opinionated library of common functionality to bootstrap a VueJs 3.0 based SPA application and Vuetify 3.0.",
   "author": "thZero",
   "author_url": "https://www.thzero.com",
@@ -34,7 +34,7 @@
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",
     "github-markdown-css": "^5.9.0",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vue-cookie-comply": "^0.0.3"
   },
   "peerDependencies": {
@@ -44,7 +44,7 @@
     "vuetify": "^4"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "@vue/test-utils": "^2.6.0",
@@ -52,6 +52,6 @@
     "eslint-plugin-vue": "^10",
     "jsdom": "^31.0.1",
     "vitest": "^5.1.2",
-    "vuetify": "^4.3.5"
+    "vuetify": "^4.3.6"
   }
 }
