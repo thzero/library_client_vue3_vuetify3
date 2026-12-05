@@ -84,14 +84,20 @@ export default {
 		const loading = ref(false);
 		const search = ref(null);
 
+		let querySequence = 0;
+
 		// one debounce per instance
 		const executeQuery = LibraryCommonUtility.debounce(async (value) => {
+			const sequence = ++querySequence;
 			loading.value = true;
 			try {
-				innerItems.value = props.querySelection ? (await props.querySelection(value) ?? []) : [];
+				const items = props.querySelection ? (await props.querySelection(value) ?? []) : [];
+				if (sequence === querySequence)
+					innerItems.value = items;
 			}
 			finally {
-				loading.value = false;
+				if (sequence === querySequence)
+					loading.value = false;
 			}
 		}, 50);
 
