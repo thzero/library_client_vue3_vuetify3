@@ -2,12 +2,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { flushPromises } from '@vue/test-utils';
 
+import LibraryClientConstants from '@thzero/library_client/constants';
 import LibraryClientUtility from '@thzero/library_client/utility/index';
 
 import VtCollapseButton from '../components/VtCollapseButton';
 import VtFavoriteButton from '../components/VtFavoriteButton';
 import VtTags from '../components/VtTags';
 import VtAutoCompleteWithValidation from '../components/form/VtAutoCompleteWithValidation';
+import VtNumberField from '../components/form/VtNumberField';
+import VtNumberFieldWithValidation from '../components/form/VtNumberFieldWithValidation';
 import VtSelectAutoCompleteWithValidation from '../components/form/VtSelectAutoCompleteWithValidation';
 import EditDialog from '../components/admin/users/EditDialog';
 import VtFormListing from '../components/form/VtFormListing';
@@ -116,6 +119,49 @@ describe('VtAutoCompleteWithValidation', () => {
 			vi.useRealTimers();
 		}
 	});
+
+	it('keeps the newest results when an older query answers last', async () => {
+		vi.useFakeTimers();
+		try {
+			const pending = {};
+			const querySelection = vi.fn((value) => new Promise((resolve) => { pending[value] = resolve; }));
+			const wrapper = mount(VtAutoCompleteWithValidation, { props: { querySelection } });
+			const autocomplete = wrapper.findComponent({ name: 'VAutocomplete' });
+
+			await autocomplete.vm.$emit('update:search', 'o');
+			await vi.advanceTimersByTimeAsync(50);
+			await autocomplete.vm.$emit('update:search', 'on');
+			await vi.advanceTimersByTimeAsync(50);
+			expect(querySelection).toHaveBeenCalledTimes(2);
+
+			pending.on([ { id: 1, name: 'one' } ]);
+			await flushPromises();
+			pending.o([ { id: 2, name: 'other' } ]);
+			await flushPromises();
+
+			expect(autocomplete.props('items')).toEqual([ { id: 1, name: 'one' } ]);
+			expect(autocomplete.props('loading')).toBe(false);
+		}
+		finally {
+			vi.useRealTimers();
+		}
+	});
+});
+
+describe('number fields', () => {
+	for (const [ name, Component ] of [ [ 'VtNumberField', VtNumberField ], [ 'VtNumberFieldWithValidation', VtNumberFieldWithValidation ] ]) {
+		it(`${name} blocks a drop without an inline handler`, async () => {
+			const wrapper = mount(Component, { props: { modelValue: 1, validation: { $silentErrors: [] } } });
+			const input = wrapper.find('input');
+
+			expect(input.attributes('ondrop')).toBeUndefined();
+			expect(wrapper.html()).not.toContain('ondrop');
+
+			const event = new window.Event('drop', { bubbles: true, cancelable: true });
+			input.element.dispatchEvent(event);
+			expect(event.defaultPrevented).toBe(true);
+		});
+	}
 });
 
 describe('VtSelectAutoCompleteWithValidation', () => {
@@ -183,6 +229,23 @@ describe('admin form dialogs', () => {
 
 		// the server rejects an update without it
 		expect(dispatcher.adminNews.updateAdminNews.mock.calls[0][1]).toMatchObject({ id: 'n', updatedTimestamp: 5 });
+	});
+
+	it('logs the saved id, not the saved item', async () => {
+		const dispatcher = store();
+		dispatcher.adminNews.updateAdminNews.mockResolvedValue({ success: true, results: { id: 'n', title: 'private title' } });
+		const debug = vi.fn();
+		const injector = LibraryClientUtility.$injector;
+		LibraryClientUtility.$injector = { getService: (key) => (key === LibraryClientConstants.InjectorKeys.SERVICE_LOGGER ? { debug, error() {}, exception() {}, info2() {} } : injector.getService(key)) };
+		const api = dialog(useVtNewsAdminFormDialogComponent);
+		await api.resetDialog('id', { id: 'n', title: 'private title' });
+
+		await api.preComplete('id');
+
+		const logged = debug.mock.calls.filter(([ , method ]) => method === 'preComplete');
+		expect(logged).toHaveLength(1);
+		expect(JSON.stringify(logged)).not.toContain('private title');
+		expect(logged[0][3]).toEqual({ success: true, id: 'n' });
 	});
 
 	it('lists the roles from an array or an object', () => {

@@ -95,7 +95,7 @@ export function useVtAdminFormDialogComponent(props, context, options) {
 		const response = isUpdate ?
 			await preCompleteSubmitUpdate(correlationIdI, LibraryClientUtility.$store.dispatcher, value) :
 			await preCompleteSubmitCreate(correlationIdI, LibraryClientUtility.$store.dispatcher, value);
-		logger.debug('useVtAdminFormDialogComponent', 'preComplete', 'response', response, correlationIdI);
+		logger.debug('useVtAdminFormDialogComponent', 'preComplete', 'response', { success: response ? response.success : null, id: response && response.results ? response.results.id : null }, correlationIdI);
 		return response;
 	};
 	const resetDialogI = async (correlationIdI, value) => {

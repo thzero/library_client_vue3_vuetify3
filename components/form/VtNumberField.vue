@@ -4,7 +4,7 @@
 		type="number"
 		:min="min" 
 		:max="max"
-		ondrop="return false;" 
+		@drop.prevent 
 		:onpaste="validateNumericField" 
 		:onkeypress="validateNumericField"
 		:class="displayClass"
