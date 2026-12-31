@@ -9,6 +9,7 @@ import VtCollapseButton from '../components/VtCollapseButton';
 import VtFavoriteButton from '../components/VtFavoriteButton';
 import VtTags from '../components/VtTags';
 import VtAutoCompleteWithValidation from '../components/form/VtAutoCompleteWithValidation';
+import VtComboboxWithValidation from '../components/form/VtComboboxWithValidation';
 import VtNumberField from '../components/form/VtNumberField';
 import VtNumberFieldWithValidation from '../components/form/VtNumberFieldWithValidation';
 import VtSelectAutoCompleteWithValidation from '../components/form/VtSelectAutoCompleteWithValidation';
@@ -187,6 +188,38 @@ describe('VtSelectAutoCompleteWithValidation', () => {
 		await wrapper.findComponent({ name: 'VAutocomplete' }).vm.$emit('update:modelValue', 1);
 
 		expect(update).toHaveBeenLastCalledWith(1);
+	});
+});
+
+describe('VtComboboxWithValidation', () => {
+	it('mounts a combobox over its items', async () => {
+		const wrapper = mount(VtComboboxWithValidation, { props: { items: [ 'one', 'two' ] } });
+		await flushPromises();
+
+		expect(wrapper.findComponent({ name: 'VCombobox' }).props('items')).toEqual([ 'one', 'two' ]);
+	});
+
+	it('sends back the text, whether picked or typed', async () => {
+		const update = vi.fn();
+		const wrapper = mount(VtComboboxWithValidation, { props: { items: [ { id: 1, name: 'one' } ], 'onUpdate:modelValue': update } });
+		const combobox = wrapper.findComponent({ name: 'VCombobox' });
+
+		await combobox.vm.$emit('update:modelValue', 'typed');
+		expect(update).toHaveBeenLastCalledWith('typed');
+		await combobox.vm.$emit('update:modelValue', { id: 1, name: 'one' });
+		expect(update).toHaveBeenLastCalledWith('one');
+		await combobox.vm.$emit('update:modelValue', null);
+		expect(update).toHaveBeenLastCalledWith('');
+		expect(update).toHaveBeenCalledTimes(3);
+	});
+
+	it('shows what its rule says and marks a required label', async () => {
+		const validation = { name: { required: {}, $silentErrors: [ { $message: 'Too long.' } ] } };
+		const wrapper = mount(VtComboboxWithValidation, { props: { vid: 'name', validation }, attrs: { label: 'Maker' } });
+		await flushPromises();
+
+		expect(wrapper.text()).toContain('Too long.');
+		expect(wrapper.text()).toContain('Maker *');
 	});
 });
 
