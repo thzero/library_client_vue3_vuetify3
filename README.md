@@ -70,7 +70,7 @@ import VtTextFieldWithValidation from '@thzero/library_client_vue3_vuetify3/comp
 
 | Area | Components |
 |---|---|
-| Form fields (`components/form`) | `VtTextField`, `VtTextArea`, `VtNumberField`, `VtSelect`, and the `...WithValidation` versions: `VtTextFieldWithValidation`, `VtTextAreaWithValidation`, `VtNumberFieldWithValidation`, `VtSelectWithValidation`, `VtSelectAutoCompleteWithValidation`, `VtAutoCompleteWithValidation`, `VtCheckboxWithValidation`, `VtSwitchWithValidation`, `VtColorWithValidation`, `VtTagsWithValidation` |
+| Form fields (`components/form`) | `VtTextField`, `VtTextArea`, `VtNumberField`, `VtSelect`, and the `...WithValidation` versions: `VtTextFieldWithValidation`, `VtTextAreaWithValidation`, `VtNumberFieldWithValidation`, `VtSelectWithValidation`, `VtSelectAutoCompleteWithValidation`, `VtAutoCompleteWithValidation`, `VtComboboxWithValidation`, `VtCheckboxWithValidation`, `VtSwitchWithValidation`, `VtColorWithValidation`, `VtTagsWithValidation` |
 | Date and time (`components/form`) | `VtDateTimePickerFieldTemp` and `VtDateTimePickerFieldWithValidationTemp` on `@vuepic/vue-datepicker`; `VtDateTimePickerField` (dayjs), `VtDateTimePickerFieldFns` (date-fns) and `VtDateTimePickerFieldWithValidation` on Vuetify |
 | Forms (`components/form`) | `VtFormControl`, `VtFormDialog`, `VtFormListing`, `VtFormListingDialog`, `VtListing`, `VtServerErrorDisplay` |
 | Dialogs and overlays | `VtConfirmationDialog`, `VtDisplayDialog`, `VtLoadingOverlay` |

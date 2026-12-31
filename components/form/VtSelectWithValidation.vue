@@ -10,6 +10,8 @@
 		hide-details="auto"
 		:multiple="multiple"
 		:readonly="readonly"
+		:disabled="disabled"
+		:clearable="(!readonly ? (clearable ? 'clearable' : false) : false)"
 		:variant="variantOverride ? variantOverride : readonly ? 'underlined' : 'filled'"
 		:label="labelI($attrs.label)"
       	density="compact"
